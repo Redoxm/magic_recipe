@@ -1,0 +1,44 @@
+services:
+  # Development services
+  postgres:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: magic_recipe
+      POSTGRES_PASSWORD: "wxBmtSjSH6IdDymlILwnqedvtqbpTplq"
+    volumes:
+      - magic_recipe_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "QzwgCo-ovWmGv54dUjmxiu57ZaTCukX5"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+  # Test services
+  postgres_test:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: magic_recipe_test
+      POSTGRES_PASSWORD: "U7XfQ1T7c7ao7GOUzw6aiZY22BcmwHi7"
+    volumes:
+      - magic_recipe_test_data:/var/lib/postgresql/data
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass "rk8xOX8vE63oTc2i3cIIX5AE3fjYlskQ"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+volumes:
+  magic_recipe_data:
+  magic_recipe_test_data:
